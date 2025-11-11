@@ -1,0 +1,21 @@
+services:
+  db-postgres:
+    image: postgres:18-alpine
+    restart: always
+    container_name: operations-database
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_USER_FILE: /run/secrets/db_user
+      POSTGRES_DB: 'test'
+      TZ: "Europe/Amsterdam"
+    ports:
+      - '5432:5432'
+    secrets:
+      - db_password
+      - db_user
+
+secrets:
+  db_password:
+    environment: DB_PASSWORD
+  db_user:
+    environment: DB_USER

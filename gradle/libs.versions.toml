@@ -1,0 +1,37 @@
+[versions]
+flyway-verison = "11.16.0"
+jooq-generator-verison = "3.19.27"
+kotlin-version = "2.2.21"
+postgres-verison = "42.7.7"
+spring-dependency-version = "1.1.7"
+spring-modulith-version = "2.0.0-RC1"
+spring-version = "4.0.0-RC2"
+testcontainers-verison = "2.0.1"
+
+[plugins]
+flyway = { id = "org.flywaydb.flyway", version.ref = "flyway-verison" }
+jooq-generator = { id = "org.jooq.jooq-codegen-gradle", version.ref = "jooq-generator-verison" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin-version" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin-version" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-version" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-version" }
+
+[libraries]
+flyway-postgres = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway-verison" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+kotlin-junit5-test = { module = "org.jetbrains.kotlin:kotlin-test-junit5" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+postgres = { module = "org.postgresql:postgresql", version.ref = "postgres-verison" }
+
+spring-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-devtools = { module = "org.springframework.boot:spring-boot-devtools" }
+spring-docker-compose = { module = "org.springframework.boot:spring-boot-docker-compose" }
+spring-modulith = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "spring-modulith-version" }
+spring-modulith-core = { module = "org.springframework.modulith:spring-modulith-starter-core" }
+spring-modulith-jdbc = { module = "org.springframework.modulith:spring-modulith-starter-jdbc" }
+spring-modulith-test = { module = "org.springframework.modulith:spring-modulith-starter-test" }
+spring-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+spring-starter-flyway-test = { module = "org.springframework.boot:spring-boot-starter-flyway-test" }
+spring-starter-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
+spring-starter-jooq-test = { module = "org.springframework.boot:spring-boot-starter-jooq-test" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers-verison" }

@@ -1,0 +1,48 @@
+== Generation environment variables
+
+=== JooQ Codegen Properties
+see https://www.jooq.org/doc/latest/manual/code-generation/codegen-configuration/[codegen-configuration]
+
+[options="header"]
+[cols="25h,10,~"]
+|=====
+| Setting               | Type                                  | Description
+|configurationFile      | path                                  | Specify an external configuration file, rather than using the inline configuration, e.g. in Maven
+|jdbc.driver            | class name                            | The JDBC driver to use for JDBC connection based code generation
+|jdbc.url               | url                                   | The JDBC URL to use for JDBC connection based code generation (the name of this property can be overridden with the urlProperty value)
+|jdbc.user              | String                                | The JDBC user name to use for JDBC connection based code generation
+|jdbc.username          | String, same as user                  | The JDBC user name to use for JDBC connection based code generation
+|jdbc.password          | String                                | The JDBC password to use for JDBC connection based code generation
+|jdbc.autoCommit        | Boolean                               | Whether the JDBC connection should be put in autocommit mode
+|jdbc.initScript        | String                                | A script to run after creating the JDBC connection, and before running the code generator
+|jdbc.initSeparator     | String                                | The separator used to separate statements in the initScript, defaulting to ";"
+|jdbc.securityProvider  | String                                | A java.security.Provider class to load prior to connecting to JDBC. (This has been added in 3.20.9, 3.19.28, and 3.18.35, only)
+|logging                | TRACE DEBUG INFO WARN ERROR FATAL     | The log level to use
+|skip                   | Boolean                               | Allows for skipping the execution of jOOQ code generation. Useful for larger builds, e.g. with Maven
+|target.packageName     | String                                | The output package name for generated code
+|target.directory       | String                                | The output directory for generated code
+|target.encoding        | String                                | The output encoding for generated code
+|target.locale          | String                                | The output locale for generated code
+|=====
+
+In case of conflict between the above default value and a more concrete, local configuration, the latter prevails and the default is overridden.
+An additional flag allows for overriding this default, such that the system property takes precedence over any explicit configuration:
+
+=== Flyway Generation Properties
+see https://flywaydb.org/documentation/configuration/parameters/[Flyway Configuration Parameters]
+
+[options="header"]
+[cols="25h,3, 10,~"]
+|=====
+| *Setting*                | Required  | Type  | Description
+| url                    | ✅ | String    | Database JDBC URL.
+| user                   | ❌ | String    | Database username.
+| password               | ❌ | String    | Database password (usually specified using a resolver).
+| schemas                | ❌ | String[]  | The schemas to track.
+| displayName            | ❌ | String    | The name of the database, as it appears in Flyway Desktop UI.
+| driver                 | ❌ | String    | The jdbc driver to use to connect to the database.
+| connectRetries         | ❌ | Integer   | The maximum number of retries when attempting to connect to the database.
+| connectRetriesInterval | ❌ | Integer   | The maximum time between retries when attempting to connect to the database.
+| initSql                | ❌ | String    | SQL statements to be run immediately after a database connection has been established.
+| provisioner            3+^| Determines the type of provisioning to use for this database.
+|=====
